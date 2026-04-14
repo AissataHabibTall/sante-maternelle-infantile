@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Profil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background: linear-gradient(to right, #e3f2fd, #f8f9fa); font-family: 'Poppins', sans-serif; }
+        .profile-container { max-width: 750px; margin: 40px auto; }
+        .profile-card { background: #fff; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); overflow: hidden; }
+        .profile-header { background: linear-gradient(135deg, #4e73df, #1cc88a); color: white; text-align: center; padding: 25px 10px; }
+        .profile-header img { border-radius: 50%; width: 130px; height:130px; border:3px solid #fff; object-fit: cover; }
+        .form-section { padding: 20px 25px; }
+        .section-title { color:#4e73df; font-size:16px; border-left:4px solid #1cc88a; padding-left:8px; }
+        .btn-save { background:#1cc88a; color:white; border-radius:25px; padding:8px 22px; }
+        .btn-back { background:#4e73df; color:white; border-radius:25px; padding:8px 22px; }
+    </style>
+</head>
+<body>
+
+<div class="profile-container">
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <img th:src="${utilisateur.photoUrl != null} ?
+                @{/uploads/profils/{f}(f=${utilisateur.photoUrl})} :
+                @{/uploads/profils/default.png}"
+                 alt="Photo profil">
+
+            <h3 th:text="${utilisateur.nom + ' ' + utilisateur.prenom}"></h3>
+        </div>
+
+        <form th:action="@{/mon-espace/profil/update}" method="post" enctype="multipart/form-data">
+
+            <div class="form-section">
+                <h4 class="section-title">Informations personnelles</h4>
+
+                <div class="mb-3">
+                    <label class="form-label">Nom</label>
+                    <input type="text" class="form-control" name="nom" th:value="${utilisateur.nom}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Prénom</label>
+                    <input type="text" class="form-control" name="prenom" th:value="${utilisateur.prenom}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Adresse e-mail</label>
+                    <input type="email" class="form-control" name="email" th:value="${utilisateur.email}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Téléphone</label>
+                    <input type="text" class="form-control" name="telephone" th:value="${utilisateur.telephone}">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h4 class="section-title">Changer la photo de profil</h4>
+                <input type="file" class="form-control" name="photo" accept="image/*">
+            </div>
+
+            <div class="text-center p-3">
+                <a th:href="@{/mon-espace/profil}" class="btn btn-back me-2">Retour</a>
+                <button type="submit" class="btn btn-save">Enregistrer</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

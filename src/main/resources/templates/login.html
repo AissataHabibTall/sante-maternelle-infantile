@@ -1,0 +1,187 @@
+<!DOCTYPE html> 
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Santé Maternelle & Infantile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 750px;
+            width: 100%;
+        }
+
+        .login-image {
+			background: url('/images/mere-bebe.jpg') center/cover no-repeat;
+            flex: 1;
+            min-height: 380px;
+            position: relative;
+        }
+
+        .login-image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .login-image .text-overlay {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            color: #fff;
+            z-index: 2;
+        }
+
+        .login-image h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .login-image p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .login-form {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form h3 {
+            color: #1c6758;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-form .form-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .login-form .form-control {
+            border-radius: 0.5rem;
+            padding: 0.65rem;
+            border: 1px solid #ccc;
+            font-size: 0.95rem;
+        }
+
+        .btn-login {
+            background-color: #1c6758;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.7rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-login:hover {
+            background-color: #155a4c;
+        }
+
+        .register-link {
+            margin-top: 0.8rem;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: #1c6758;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .login-image {
+                display: none;
+            }
+
+            .login-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- Section image -->
+        <div class="login-image">
+            <div class="text-overlay">
+                <h2>Bienvenue 👩‍🍼</h2>
+                <p>Connectez-vous pour suivre la santé maternelle et infantile.</p>
+            </div>
+        </div>
+
+        <!-- Section formulaire -->
+        <div class="login-form">
+            <div class="text-center mb-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Flag_of_Guinea.svg"
+                     alt="Drapeau de la Guinée"
+                     class="rounded shadow-sm mb-2" width="50">
+                <h3>Connexion</h3>
+                <p class="text-muted small">Accédez à votre espace santé</p>
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Nom d'utilisateur</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Entrez votre email ou nom" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                        <label class="form-check-label text-muted small" for="remember">
+                            Se souvenir de moi
+                        </label>
+                    </div>
+                    <a href="#" class="text-success small text-decoration-none">Mot de passe oublié ?</a>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-login">Se connecter</button>
+                </div>
+            </form>
+
+            <div class="register-link">
+                <p>Pas encore de compte ? <a th:href="@{/register}">Créer un compte</a></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

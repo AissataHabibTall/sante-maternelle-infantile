@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dossiers des patients - Médecin</title>
+
+    <!-- Bootstrap & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #1e7e34, #28a745);
+            color: #fff;
+            padding: 20px 15px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .sidebar a {
+            color: #f8f9fa;
+            text-decoration: none;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateX(4px);
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .sidebar .logout {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Main content */
+        .main {
+            flex: 1;
+            padding: 30px;
+            margin-left: 230px;
+        }
+
+        h1 {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table th, table td {
+            border-right: 1px solid #dee2e6 !important;
+        }
+
+        table th:last-child, table td:last-child {
+            border-right: none !important;
+        }
+
+        .btn {
+            border-radius: 20px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Gestion Maternelle</h2>
+
+        <a th:href="@{/medecin/dashboard}"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a th:href="@{/medecin/rendez-vous}"><i class="fas fa-calendar-check"></i> Rendez-vous</a>
+        <a th:href="@{/medecin/consultations}"><i class="fas fa-stethoscope"></i> Consultations</a>
+        <a th:href="@{/medecin/patients}" class="bg-white text-success fw-bold"><i class="fas fa-users"></i> Patients</a>
+        <a th:href="@{/medecin/profil}"><i class="fas fa-user-circle"></i> Profil</a>
+        <a th:href="@{/logout}" class="logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Dossiers des patients</h1>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+
+                <table class="table table-hover align-middle m-0" th:if="${!patients.isEmpty()}">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${patients}">
+                            <td th:text="${p.nom}"></td>
+                            <td th:text="${p.prenom}"></td>
+                            <td th:text="${p.email}"></td>
+                            <td>
+                                <a th:href="@{'/medecin/patients/' + ${p.id}}" class="btn btn-success btn-sm">Voir Dossier</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div th:if="${patients.isEmpty()}" class="text-center text-muted p-3">
+                    Aucun patient enregistré.
+                </div>
+
+            </div>
+        </div>
+
+        <a th:href="@{/medecin/dashboard}" class="btn btn-secondary mt-3">Retour</a>
+
+    </div>
+
+</body>
+</html>

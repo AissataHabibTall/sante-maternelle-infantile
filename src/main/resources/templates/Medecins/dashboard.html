@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Médecin </title>
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- CHARTJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #eefaf4;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e7e34, #28a745);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 20px 15px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .sidebar a {
+            color: #f8f9fa;
+            text-decoration: none;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .sidebar a i { margin-right: 10px; font-size: 1.1rem; }
+
+        .sidebar .logout {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* CONTENT */
+        .main-content {
+            margin-left: 230px;
+            padding: 35px;
+        }
+
+        /* HEADER AVEC PHOTO */
+        .header-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .header-card img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #28a745;
+        }
+
+        .header-card h2 {
+            margin: 0;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        /* CARDS */
+        .dash-card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+            transition: 0.3s;
+        }
+
+        .dash-card:hover { transform: translateY(-7px); }
+
+        .dash-card i { font-size: 48px; color: #28a745; }
+
+        /* PROFIL BUTTON */
+        .profile-btn {
+            background: #28a745;
+            border-radius: 8px;
+            color: white;
+            padding: 6px 14px;
+            font-size: 14px;
+            margin-top: 5px;
+            text-decoration: none;
+        }
+
+        /* BOUTONS DANS CARDS */
+        .btn-primary {
+            background-color: #28a745 !important;
+            border-color: #28a745 !important;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e7e34 !important;
+            border-color: #1e7e34 !important;
+        }
+
+        /* GRAPH CHART */
+        canvas { max-height: 350px; }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <!--<h2><i class="bi bi-hospital-fill"></i> Médecin</h2> -->
+	<h2>Gestion Maternelle</h2>
+
+    <a href="/medecin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a href="/medecin/rendez-vous"><i class="bi bi-calendar-event"></i> Rendez-vous</a>
+    <a href="/medecin/consultations"><i class="bi bi-heart-pulse-fill"></i> Consultations</a>
+    <a href="/medecin/patients"><i class="bi bi-people-fill"></i> Patients</a>
+    <a href="/medecin/profil"><i class="bi bi-person-circle"></i> Profil</a>
+    <a href="/logout" class="logout"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- HEADER AVEC PHOTO -->
+    <div class="header-card mb-4">
+        <img src="https://cdn-icons-png.flaticon.com/512/387/387561.png" alt="Photo médecin">
+
+        <div>
+            <h2>Bienvenue, Docteur</h2>
+            <p class="text-muted">Voici votre espace professionnel</p>
+            <a href="/medecin/profil" class="profile-btn">Voir mon profil</a>
+        </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="dash-card">
+                <i class="bi bi-people-fill"></i>
+                <h5>Patients</h5>
+                <p class="text-muted">Accès aux dossiers médicaux</p>
+                <a href="/medecin/patients" class="btn btn-primary btn-sm">Voir</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="dash-card">
+                <i class="bi bi-calendar-check"></i>
+                <h5>Rendez-vous</h5>
+                <p class="text-muted">Gestion des RDV du jour</p>
+                <a href="/medecin/rendez-vous" class="btn btn-primary btn-sm">Accéder</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="dash-card">
+                <i class="bi bi-heart-pulse"></i>
+                <h5>Consultations</h5>
+                <p class="text-muted">Consultations en attente</p>
+                <a href="/medecin/consultations" class="btn btn-primary btn-sm">Ouvrir</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GRAPHIC -->
+    <div class="card p-4 shadow" style="border-radius: 18px;">
+        <h5 class="mb-3"><i class="bi bi-bar-chart"></i> Statistiques (Patients / Consultations)</h5>
+        <canvas id="statsChart" height="100"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('statsChart');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fév', 'Mars', 'Avr', 'Mai', 'Juin'],
+                datasets: [
+                    {
+                        label: 'Patients',
+                        data: [12, 19, 14, 25, 22, 30],
+                        borderWidth: 3,
+                        borderColor: '#28a745',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Consultations',
+                        data: [8, 12, 11, 18, 15, 20],
+                        borderWidth: 3,
+                        borderColor: '#1e7e34',
+                        tension: 0.3
+                    }
+                ]
+            }
+        });
+    </script>
+
+</div>
+
+</body>
+</html>

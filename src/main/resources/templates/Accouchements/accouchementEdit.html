@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Modifier un Accouchement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body { 
+            display: flex; 
+            min-height: 100vh; 
+            background-color: #f0f2f5; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        .sidebar { 
+            width: 230px; 
+            background: linear-gradient(180deg, #1e7e34, #28a745); 
+            color: #fff; 
+            padding: 20px 15px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: flex-start; 
+            align-items: stretch; 
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1); 
+            height: 100vh; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+        }
+        .sidebar h2 { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            font-weight: 700; 
+            font-size: 1.4rem; 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        .sidebar a { 
+            color: #f8f9fa; 
+            text-decoration: none; 
+            padding: 8px 12px; 
+            margin-bottom: 8px; 
+            border-radius: 6px; 
+            display: flex; 
+            align-items: center; 
+            transition: all 0.3s; 
+            font-weight: 500; 
+            font-size: 0.95rem;
+        }
+        .sidebar a:hover { 
+            background-color: rgba(255,255,255,0.25); 
+            transform: translateX(4px); 
+        }
+        .sidebar a.active {
+            background-color: rgba(255,255,255,0.3);
+            font-weight: 700;
+        }
+        .sidebar a i { 
+            margin-right: 10px; 
+            font-size: 1.1rem;
+        }
+        .main { 
+            flex: 1; 
+            padding: 40px; 
+            margin-left: 230px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .form-card { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            padding: 35px 40px; 
+            width: 100%; 
+            max-width: 650px; 
+            animation: fadeIn 0.6s ease; 
+        }
+        h1 { 
+            color: #198754; 
+            font-size: 1.8rem; 
+            margin-bottom: 25px; 
+            text-align: center; 
+            font-weight: 700; 
+        }
+        label { font-weight: 600; }
+        input, select { border-radius: 8px !important; }
+        .btn-success { background-color: #198754; border: none; }
+        .btn-success:hover { background-color: #157347; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Gestion Maternelle</h2>
+
+    <a th:href="@{/admin/dashboard}"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a th:href="@{/admin/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+    <a th:href="@{/admin/enfants}"><i class="fas fa-baby"></i> Enfants</a>
+    <a th:href="@{/admin/utilisateurs}"><i class="fas fa-users"></i> Utilisateurs</a>
+    <a th:href="@{/admin/consultations}"><i class="fas fa-stethoscope"></i> Consultations</a>
+    <a th:href="@{/admin/accouchements}" class="active bg-white text-success fw-bold"><i class="fas fa-baby-carriage"></i> Accouchements</a>
+    <a th:href="@{/admin/rendezvous}"><i class="fas fa-calendar-check"></i> Rendez-vous</a>
+    <a th:href="@{/admin/vaccinations}"><i class="fas fa-syringe"></i> Vaccinations</a>
+    <a th:href="@{/admin/notifications}"><i class="fas fa-bell"></i> Notifications</a>
+    <a th:href="@{/admin/messages}"><i class="fas fa-envelope"></i> Messagerie</a>
+    <a th:href="@{/admin/statistiques}"><i class="fas fa-chart-pie"></i> Statistiques</a>
+
+    <a th:href="@{/logout}" style="background-color: rgba(220,53,69,0.9); margin-top: auto;">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </a>
+</div>
+
+<div class="main">
+    <div class="form-card">
+        <h1>Modifier un accouchement</h1>
+
+        <form th:action="@{/admin/accouchements/update/{id}(id=${accouchement.id})}"
+              method="post" class="row g-3">
+
+            <!-- Date d'accouchement pré-remplie mais modifiable -->
+            <div class="col-md-6">
+                <label class="form-label">Date d'accouchement</label>
+                <input type="date"
+                       name="dateAccouchement"
+                       class="form-control"
+                       th:value="${accouchement.dateAccouchement != null ? #temporals.format(accouchement.dateAccouchement,'yyyy-MM-dd') : ''}"
+                       required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Type d'accouchement</label>
+                <select name="typeAccouchement" class="form-select" required>
+                    <option value="">-- Sélectionner un type --</option>
+                    <option value="Normal" th:selected="${accouchement.typeAccouchement == 'Normal'}">Normal</option>
+                    <option value="Césarienne" th:selected="${accouchement.typeAccouchement == 'Césarienne'}">Césarienne</option>
+                    <option value="Forceps" th:selected="${accouchement.typeAccouchement == 'Forceps'}">Forceps</option>
+                    <option value="Autre" th:selected="${accouchement.typeAccouchement == 'Autre'}">Autre</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Lieu d'accouchement</label>
+                <input type="text" name="lieuAccouchement" class="form-control"
+                       th:value="${accouchement.lieuAccouchement}" placeholder="Ex : CHU, clinique..." required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Complications</label>
+                <input type="text" name="complications" class="form-control"
+                       th:value="${accouchement.complications}" placeholder="Ex : aucune, hémorragie...">
+            </div>
+
+            <!-- Sélection patient -->
+            <div class="col-md-6">
+                <label class="form-label">Patient</label>
+                <select name="patient.id" class="form-select" required>
+                    <option value="">-- Sélectionner un patient --</option>
+                    <option th:each="patient : ${patients}"
+                            th:value="${patient.id}"
+                            th:text="${patient.nom} + ' ' + ${patient.prenom}"
+                            th:selected="${accouchement.patient != null ? (accouchement.patient.id == patient.id) : false}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- Sélection médecin -->
+            <div class="col-md-6">
+                <label class="form-label">Médecin</label>
+                <select name="medecin.id" class="form-select" required>
+                    <option value="">-- Sélectionner un médecin --</option>
+                    <option th:each="medecin : ${medecins}"
+                            th:value="${medecin.id}"
+                            th:text="${medecin.nom} + ' ' + ${medecin.prenom}"
+                            th:selected="${accouchement.medecin != null ? (accouchement.medecin.id == medecin.id) : false}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <a th:href="@{/admin/accouchements}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-success">Mettre à jour</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

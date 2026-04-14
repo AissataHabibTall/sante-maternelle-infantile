@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter Consultation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+
+    <h2 class="mb-4">Ajouter une consultation</h2>
+
+    <form th:action="@{/medecin/consultations/ajouter}" th:object="${consultation}" method="post">
+        <!-- ID du rendez-vous caché -->
+        <input type="hidden" name="rdvId" th:value="${rdvId}" />
+
+        <!-- Patient (lecture seule) -->
+        <div class="mb-3">
+            <label class="form-label">Patient</label>
+            <input type="text" class="form-control" 
+                   th:value="${rdv.patient.nom + ' ' + rdv.patient.prenom}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="poids" class="form-label">Poids (kg)</label>
+            <input type="number" step="0.1" th:field="*{poids}" class="form-control" id="poids" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="tension" class="form-label">Tension</label>
+            <input type="text" th:field="*{tension}" class="form-control" id="tension" placeholder="Ex : 120/80" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="observations" class="form-label">Observations</label>
+            <textarea th:field="*{observations}" class="form-control" id="observations" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Enregistrer Consultation</button>
+        <a th:href="@{'/medecin/rendez-vous'}" class="btn btn-secondary">Retour aux Rendez-vous</a>
+    </form>
+
+</div>
+</body>
+</html>

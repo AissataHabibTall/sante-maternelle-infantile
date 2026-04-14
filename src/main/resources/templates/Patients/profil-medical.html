@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Compléter Profil Médical</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0fdf4;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .card-step {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .card-step.active {
+            display: block;
+        }
+
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .stepper div {
+            width: 35px;
+            height: 35px;
+            background-color: #d1fae5;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            color: #16a34a;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .stepper div.active {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        .btn-success-custom {
+            background-color: #16a34a;
+            border: none;
+        }
+        .btn-success-custom:hover {
+            background-color: #138b3f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+
+    <h3 class="mb-4 text-center">Compléter mon profil médical</h3>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${warning}" class="alert alert-warning" th:text="${warning}"></div>
+
+    <div class="stepper mb-4">
+        <div class="active">1</div>
+        <div>2</div>
+        <div>3</div>
+    </div>
+
+    <form method="post" th:action="@{/mon-espace/profil-medical/save}">
+
+        <!-- STEP 1: Informations de contact -->
+        <div class="card-step active">
+            <h5 class="mb-3">Informations de contact</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Sexe</label>
+                <select class="form-select" name="sexe" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="F" th:selected="${patient.sexe == 'F'}">Femme</option>
+                    <option value="M" th:selected="${patient.sexe == 'M'}">Homme</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Téléphone</label>
+                <input type="text" class="form-control" name="telephone" th:value="${patient.telephone}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Adresse</label>
+                <input type="text" class="form-control" name="adresse" th:value="${patient.adresse}" required>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn btn-success-custom" onclick="nextStep()">Suivant</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Informations personnelles -->
+        <div class="card-step">
+            <h5 class="mb-3">Informations personnelles</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Date de naissance</label>
+                <input type="date" class="form-control" name="dateNaissance"
+                       th:value="${patient.dateNaissance != null ? #temporals.format(patient.dateNaissance, 'yyyy-MM-dd') : ''}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Groupe sanguin</label>
+                <select class="form-select" name="groupeSanguin" required>
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="A+" th:selected="${patient.groupeSanguin == 'A+'}">A+</option>
+                    <option value="A-" th:selected="${patient.groupeSanguin == 'A-'}">A−</option>
+                    <option value="B+" th:selected="${patient.groupeSanguin == 'B+'}">B+</option>
+                    <option value="B-" th:selected="${patient.groupeSanguin == 'B-'}">B−</option>
+                    <option value="AB+" th:selected="${patient.groupeSanguin == 'AB+'}">AB+</option>
+                    <option value="AB-" th:selected="${patient.groupeSanguin == 'AB-'}">AB−</option>
+                    <option value="O+" th:selected="${patient.groupeSanguin == 'O+'}">O+</option>
+                    <option value="O-" th:selected="${patient.groupeSanguin == 'O-'}">O−</option>
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-secondary" onclick="prevStep()">Précédent</button>
+                <button type="button" class="btn btn-success-custom" onclick="nextStep()">Suivant</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Informations médicales -->
+        <div class="card-step">
+            <h5 class="mb-3">Informations médicales</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Antécédents</label>
+                <textarea class="form-control" name="antecedents" th:text="${patient.antecedents}"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Nombre de grossesses</label>
+                <input type="number" class="form-control" name="nombreGrossesses" th:value="${patient.nombreGrossesses}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Grossesse en cours</label>
+                <select class="form-select" name="grossesseEnCours">
+                    <option value="">-- Choisir --</option>
+                    <option value="true" th:selected="${patient.grossesseEnCours == true}">Oui</option>
+                    <option value="false" th:selected="${patient.grossesseEnCours == false}">Non</option>
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-secondary" onclick="prevStep()">Précédent</button>
+                <button type="submit" class="btn btn-success-custom">Enregistrer</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll('.card-step');
+    const stepCircles = document.querySelectorAll('.stepper div');
+
+    function showStep(index) {
+        steps.forEach((step, i) => step.classList.toggle('active', i === index));
+        stepCircles.forEach((circle, i) => circle.classList.toggle('active', i <= index));
+    }
+
+    function nextStep() {
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    }
+</script>
+
+</body>
+</html>

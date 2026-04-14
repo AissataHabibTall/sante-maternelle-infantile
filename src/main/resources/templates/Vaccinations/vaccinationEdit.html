@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Modifier une Vaccination</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            display: flex; 
+            min-height: 100vh; 
+            background-color: #f0f2f5; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        
+        .sidebar { 
+            width: 230px; 
+            background: linear-gradient(180deg, #1e7e34, #28a745); 
+            color: #fff; 
+            padding: 20px 15px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: flex-start; 
+            align-items: stretch; 
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1); 
+            height: 100vh; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+        }
+        .sidebar h2 { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            font-weight: 700; 
+            font-size: 1.4rem; 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        .sidebar a { 
+            color: #f8f9fa; 
+            text-decoration: none; 
+            padding: 8px 12px; 
+            margin-bottom: 8px; 
+            border-radius: 6px; 
+            display: flex; 
+            align-items: center; 
+            transition: all 0.3s; 
+            font-weight: 500; 
+            font-size: 0.95rem;
+        }
+        .sidebar a:hover { 
+            background-color: rgba(255,255,255,0.25); 
+            transform: translateX(4px); 
+        }
+        .sidebar a i { 
+            margin-right: 10px; 
+            font-size: 1.1rem;
+        }
+
+        .main { 
+            flex: 1; 
+            padding: 40px; 
+            margin-left: 230px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        
+        .form-card { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            padding: 35px 40px; 
+            width: 100%; 
+            max-width: 650px; 
+            animation: fadeIn 0.6s ease; 
+        }
+        
+        h1 { 
+            color: #198754; 
+            font-size: 1.8rem; 
+            margin-bottom: 25px; 
+            text-align: center; 
+            font-weight: 700; 
+        }
+        
+        label { font-weight: 600; }
+        input, select { border-radius: 8px !important; }
+        .btn-success { background-color: #198754; border: none; }
+        .btn-success:hover { background-color: #157347; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Gestion Maternelle</h2>
+
+    <a th:href="@{/admin/dashboard}"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a th:href="@{/admin/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+    <a th:href="@{/admin/enfants}"><i class="fas fa-baby"></i> Enfants</a>
+    <a th:href="@{/admin/utilisateurs}"><i class="fas fa-users"></i> Utilisateurs</a>
+    <a th:href="@{/admin/consultations}"><i class="fas fa-stethoscope"></i> Consultations</a>
+    <a th:href="@{/admin/accouchements}"><i class="fas fa-baby-carriage"></i> Accouchements</a>
+    <a th:href="@{/admin/rendezvous}"><i class="fas fa-calendar-check"></i> Rendez-vous</a>
+    <a th:href="@{/admin/vaccinations}" class="bg-white text-success fw-bold"><i class="fas fa-syringe"></i> Vaccinations</a>
+    <a th:href="@{/admin/notifications}"><i class="fas fa-bell"></i> Notifications</a>
+    <a th:href="@{/admin/messages}"><i class="fas fa-envelope"></i> Messagerie</a>
+    <a th:href="@{/admin/statistiques}"><i class="fas fa-chart-pie"></i> Statistiques</a>
+
+    <a th:href="@{/logout}" style="background-color:red; margin-top: auto;">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </a>
+</div>
+
+<div class="main">
+    <div class="form-card">
+        <h1>Modifier une vaccination</h1>
+
+        <form th:action="@{/admin/vaccinations/update/{id}(id=${vaccination.id})}" method="post" class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Type de vaccin</label>
+                <input type="text" name="typeVaccin" class="form-control" placeholder="Ex : BCG, Polio..." 
+                       th:value="${vaccination.typeVaccin}" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Date prévue</label>
+                <input type="date" name="datePrevue" class="form-control" 
+                       th:value="${vaccination.datePrevue != null ? #temporals.format(vaccination.datePrevue, 'yyyy-MM-dd') : ''}" 
+                       required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Date effectuée</label>
+                <input type="date" name="dateEffectuee" class="form-control" 
+                       th:value="${vaccination.dateEffectuee != null ? #temporals.format(vaccination.dateEffectuee, 'yyyy-MM-dd') : ''}">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Statut</label>
+                <select name="statut" class="form-select" required>
+                    <option value="">-- Sélectionner le statut --</option>
+                    <option value="PREVUE" th:selected="${vaccination.statut == 'PREVUE'}">Prévue</option>
+                    <option value="FAITE" th:selected="${vaccination.statut == 'FAITE'}">Faite</option>
+                    <option value="EN_RETARD" th:selected="${vaccination.statut == 'EN_RETARD'}">En retard</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Enfant</label>
+                <select id="enfantSelect" name="enfant.id" class="form-select" required>
+                    <option value="">-- Sélectionner un enfant --</option>
+                    <option th:each="enfant : ${enfants}" 
+                            th:value="${enfant.id}" 
+                            th:data-mere="${enfant.mere != null ? (enfant.mere.nom + ' ' + enfant.mere.prenom) : 'Non renseignée'}" 
+                            th:text="${enfant.nom + ' ' + enfant.prenom}" 
+                            th:selected="${vaccination.enfant != null and vaccination.enfant.id == enfant.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Mère</label>
+                <input type="text" id="mereInput" class="form-control" readonly placeholder="Sélectionnez un enfant...">
+            </div>
+
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <a th:href="@{/admin/vaccinations}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-success">Mettre à jour</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const enfantSelect = document.getElementById('enfantSelect');
+        const mereInput = document.getElementById('mereInput');
+        
+        function updateMere() {
+            const selectedOption = enfantSelect.options[enfantSelect.selectedIndex];
+            mereInput.value = selectedOption.getAttribute('data-mere') || '';
+        }
+
+        enfantSelect.addEventListener('change', updateMere);
+        updateMere();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer un Message</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* ===== SIDEBAR (version utilisateurCreate.html) ===== */
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #1e7e34, #28a745);
+            color: #fff;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        .sidebar a {
+            color: #f8f9fa;
+            text-decoration: none;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateX(4px);
+        }
+        .sidebar a i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            padding: 40px;
+            margin-left: 230px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 35px 40px;
+            width: 100%;
+            max-width: 650px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        h1 {
+            color: #198754;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            border-radius: 8px !important;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            border-radius: 8px !important;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-success {
+            background-color: #198754;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #157347;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR inspiré de utilisateurCreate.html ===== -->
+    <div class="sidebar">
+        <h2>Gestion Maternelle</h2>
+
+        <a th:href="@{/admin/dashboard}"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a th:href="@{/admin/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+        <a th:href="@{/admin/enfants}"><i class="fas fa-baby"></i> Enfants</a>
+        <a th:href="@{/admin/utilisateurs}"><i class="fas fa-users"></i> Utilisateurs</a>
+        <a th:href="@{/admin/consultations}"><i class="fas fa-stethoscope"></i> Consultations</a>
+        <a th:href="@{/admin/accouchements}"><i class="fas fa-baby-carriage"></i> Accouchements</a>
+        <a th:href="@{/admin/rendezvous}"><i class="fas fa-calendar-check"></i> Rendez-vous</a>
+        <a th:href="@{/admin/vaccinations}"><i class="fas fa-syringe"></i> Vaccinations</a>
+        <a th:href="@{/admin/notifications}"><i class="fas fa-bell"></i> Notifications</a>
+        <a th:href="@{/admin/messages}" class="bg-white text-success fw-bold"><i class="fas fa-envelope"></i> Messagerie</a>
+        <a th:href="@{/admin/statistiques}"><i class="fas fa-chart-pie"></i> Statistiques</a>
+
+        <a th:href="@{/logout}" style="background-color:red;">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </a>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main">
+        <div class="form-card">
+            <h1>Nouvel envoi de message</h1>
+
+            <form th:action="@{/admin/messages/save}" th:object="${message}" method="post" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">Contenu du message</label>
+                    <textarea th:field="*{contenu}" class="form-control" placeholder="Écrivez votre message ici..." maxlength="2000" required></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Expéditeur</label>
+                    <select th:field="*{expediteur.id}" class="form-select" required>
+                        <option value="">-- Sélectionner l'expéditeur --</option>
+                        <option th:each="user : ${utilisateurs}"
+                                th:value="${user.id}"
+                                th:text="${user.nom + ' ' + user.prenom}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Destinataire</label>
+                    <select th:field="*{destinataire.id}" class="form-select" required>
+                        <option value="">-- Sélectionner le destinataire --</option>
+                        <option th:each="user : ${utilisateurs}"
+                                th:value="${user.id}"
+                                th:text="${user.nom + ' ' + user.prenom}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Date et heure d'envoi</label>
+                    <input type="datetime-local" th:field="*{dateEnvoi}" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center">
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" th:field="*{lu}" id="luCheck">
+                        <label class="form-check-label" for="luCheck">
+                            Message lu
+                        </label>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a th:href="@{/admin/messages}" class="btn btn-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-success">Envoyer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
